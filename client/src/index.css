@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-canvas text-ink antialiased;
+  }
+  body {
+    @apply min-h-screen font-sans;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-royal ring-offset-2;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-navy text-white hover:bg-royal;
+  }
+  .btn-ghost {
+    @apply btn bg-white text-navy ring-1 ring-card hover:bg-sky;
+  }
+  .btn-danger {
+    @apply btn bg-alert text-white hover:bg-red-700;
+  }
+  .input {
+    @apply w-full rounded-xl border border-card bg-white px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/30;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .panel {
+    @apply rounded-2xl border border-card/70 bg-white p-5 shadow-sm;
+  }
+  .table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-card/70 bg-white;
+  }
+  .table {
+    @apply w-full min-w-[760px] text-left text-sm;
+  }
+  .table th {
+    @apply whitespace-nowrap bg-sky px-4 py-3 text-xs font-semibold uppercase tracking-wide text-navy;
+  }
+  .table td {
+    @apply border-t border-card/60 px-4 py-3 align-top;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Kata pada judul section yang dianimasikan GSAP */
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
