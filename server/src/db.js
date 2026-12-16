@@ -11,21 +11,54 @@ types.setTypeParser(1083, (v) => v); // time
 types.setTypeParser(1700, (v) => (v === null ? null : Number(v))); // numeric
 types.setTypeParser(20, (v) => (v === null ? null : Number(v))); // bigint (COUNT, SUM)
 
-const required = ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'];
-const missing = required.filter((k) => process.env[k] === undefined || process.env[k] === '');
-if (missing.length) {
-  console.error(`Variabel .env belum diisi: ${missing.join(', ')}. Salin server/.env.example menjadi server/.env.`);
-  process.exit(1);
+/**
+ * Konfigurasi koneksi:
+ * - Produksi (Neon/Render): DATABASE_URL, dengan SSL.
+ * - Lokal: DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD (tanpa SSL).
+ * DB_SSL=false mematikan SSL, DB_SSL=true memaksa SSL.
+ */
+function buildConfig() {
+  const url = process.env.DATABASE_URL;
+  if (url) {
+    const ssl = process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: true };
+    // sslmode di URL dihapus supaya opsi ssl di atas yang dipakai (perilaku pg untuk sslmode berubah-ubah antarversi).
+    const cleaned = url.replace(/([?&])sslmode=[^&]*&?/, '$1').replace(/[?&]$/, '');
+    return { connectionString: cleaned, ssl, max: 10 };
+  }
+  const required = ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'];
+  const missing = required.filter((k) => process.env[k] === undefined || process.env[k] === '');
+  if (missing.length) {
+    console.error(
+      `Konfigurasi database belum lengkap: isi DATABASE_URL, atau ${missing.join(', ')}. Salin server/.env.example menjadi server/.env.`,
+    );
+    process.exit(1);
+  }
+  return {
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    database: process.env.DB_NAME,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : false,
+    max: 10,
+  };
 }
 
-export const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT),
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  max: 10,
-});
+const config = buildConfig();
+
+/** Keterangan koneksi untuk log, tanpa password. */
+export const dbLabel = config.connectionString
+  ? (() => {
+      try {
+        const u = new URL(config.connectionString);
+        return `${u.hostname}${u.pathname}${config.ssl ? ' (SSL)' : ''}`;
+      } catch {
+        return 'DATABASE_URL';
+      }
+    })()
+  : `${config.host}:${config.port}/${config.database}`;
+
+export const pool = new Pool(config);
 
 pool.on('error', (err) => {
   console.error('Koneksi PostgreSQL error:', err.message);

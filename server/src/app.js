@@ -15,7 +15,12 @@ import reportRoutes from './routes/reports.js';
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
-  app.use(cors({ origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',') }));
+  // CORS_ORIGIN: daftar asal frontend dipisah koma, mis. "https://nutritrack.vercel.app,http://localhost:5173".
+  const origins = (process.env.CORS_ORIGIN || process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+    .split(',')
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+  app.use(cors({ origin: origins }));
   app.use(express.json({ limit: '200kb' }));
 
   app.get('/api/health', async (req, res, next) => {

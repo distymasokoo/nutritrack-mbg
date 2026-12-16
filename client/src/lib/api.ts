@@ -27,8 +27,12 @@ export class ApiError extends Error {
 
 type Query = Record<string, string | number | null | undefined>;
 
+// Produksi: VITE_API_URL = alamat server API (mis. https://nutritrack-api.onrender.com).
+// Lokal: kosong, jadi request ke /api di origin yang sama lalu di-proxy Vite ke :4000.
+const API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '').replace(/\/api$/, '');
+
 function buildUrl(path: string, q?: Query) {
-  const url = new URL(`/api${path}`, window.location.origin);
+  const url = new URL(`${API_BASE}/api${path}`, window.location.origin);
   if (q) {
     for (const [k, v] of Object.entries(q)) {
       if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, String(v));

@@ -41,11 +41,14 @@ Isi `server/.env`:
 
 | Variabel | Keterangan |
 |---|---|
-| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Koneksi PostgreSQL (`DB_NAME=mmg`) |
+| `DATABASE_URL` | Opsional. Connection string (mis. Neon), otomatis pakai SSL. Jika diisi, `DB_*` diabaikan |
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Koneksi PostgreSQL lokal (`DB_NAME=mmg`) |
 | `JWT_SECRET` | String acak panjang, minimal 16 karakter |
 | `JWT_EXPIRES_IN` | Masa berlaku token, default `8h` |
 | `PORT` | Port API, default `4000` |
-| `CLIENT_ORIGIN` | Asal frontend untuk CORS, default `http://localhost:5173` |
+| `CORS_ORIGIN` | Asal frontend untuk CORS, pisahkan koma; default `http://localhost:5173` |
+
+Frontend membaca `VITE_API_URL` (lihat `client/.env.example`); kosongkan saat lokal. Panduan deploy ke Neon + Render + Vercel ada di [DEPLOY.md](DEPLOY.md).
 
 `.env` sudah masuk `.gitignore` dan tidak boleh di-commit.
 
