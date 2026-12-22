@@ -12,7 +12,8 @@
     "start": "node src/index.js",
     "check-db": "node scripts/check-db.js",
     "sync-seq": "node scripts/sync-seq.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "dump-neon": "node scripts/dump-neon.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
