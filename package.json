@@ -1,0 +1,9 @@
+{
+  "name": "nutritrack-vercel",
+  "private": true,
+  "type": "module",
+  "description": "Hanya untuk deploy Vercel: frontend dari client/, API dari server/ lewat api/index.js",
+  "engines": {
+    "node": ">=20"
+  }
+}

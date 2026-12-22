@@ -43,3 +43,8 @@ desktop.ini
 coverage/
 *.local
 .claude/
+
+# Vercel CLI
+.vercel/
+.vercel
+.env*

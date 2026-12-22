@@ -1,0 +1,13 @@
+# Hanya kirim file yang dibutuhkan untuk deploy NutriTrack.
+/*
+!api
+!client
+!server
+!package.json
+!vercel.json
+client/node_modules
+server/node_modules
+client/dist
+**/.env
+**/.env.*
+!**/.env.example
